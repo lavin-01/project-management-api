@@ -1,0 +1,5 @@
+$kind: http-request
+name: tasks
+url: http://localhost:8080/api/tasks
+method: POST
+order: 401704577012511

@@ -1,0 +1,5 @@
+$kind: http-request
+name: projects
+url: http://localhost:8080/api/projects
+method: DELETE
+order: 4499009403949072

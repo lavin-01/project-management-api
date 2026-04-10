@@ -1,0 +1,16 @@
+$kind: http-request
+name: register
+url: http://localhost:8080/api/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"susan\",\r
+
+    \    \"email\": \"susan@example.com\",\r
+
+    \    \"password\": \"susan123\"\r
+
+    }"
+order: 4104921421833102

@@ -17,12 +17,13 @@ public class DataSeeder {
     CommandLineRunner initDatabase(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         return args -> {
             // Check if admin user exists
-            if (userRepository.findByUsername("admin").isEmpty()) {
+            if (!userRepository.findByUsername("admin").isPresent()) {
                 User admin = new User();
                 admin.setUsername("admin");
                 admin.setEmail("admin@example.com");
                 admin.setPassword(passwordEncoder.encode("admin123")); // secure hash
                 admin.setRoles(Set.of(Role.ROLE_ADMIN));
+
 
                 userRepository.save(admin);
                 System.out.println("Admin user created: username=admin, password=admin123");

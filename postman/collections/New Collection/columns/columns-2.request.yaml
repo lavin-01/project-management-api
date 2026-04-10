@@ -1,0 +1,5 @@
+$kind: http-request
+name: columns
+url: ""
+method: DELETE
+order: 4036172181413489

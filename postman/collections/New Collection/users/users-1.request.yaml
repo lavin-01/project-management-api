@@ -1,0 +1,5 @@
+$kind: http-request
+name: users
+url: http://localhost:8080/api/users
+method: POST
+order: 4280113068492482

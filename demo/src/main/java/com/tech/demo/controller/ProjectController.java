@@ -2,6 +2,7 @@ package com.tech.demo.controller;
 
 import com.tech.demo.dto.ProjectRequest;
 import com.tech.demo.dto.ProjectResponse;
+import com.tech.demo.dto.UserResponse;
 import com.tech.demo.service.ProjectService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.Authentication;
@@ -12,6 +13,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.data.domain.Sort;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/projects")
@@ -43,7 +45,9 @@ public class ProjectController {
     @GetMapping("/{id}")
     public ProjectResponse getProjectById(@PathVariable Long id, Authentication authentication) {
         String username = authentication.getName();
-        return projectService.getProjectById(id, username);
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        return projectService.getProjectById(id, username, isAdmin);
     }
 
     @GetMapping
@@ -51,7 +55,17 @@ public class ProjectController {
             Authentication authentication,
             @PageableDefault(sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         String username = authentication.getName();
-        return projectService.getAllProjects(username, pageable);
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        return projectService.getAllProjects(username, isAdmin, pageable);
+    }
+
+    @GetMapping("/my")
+    public Page<ProjectResponse> getMyProjects(
+            Authentication authentication,
+            @PageableDefault(sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        String username = authentication.getName();
+        return projectService.getMyProjects(username, pageable);
     }
 
     @PutMapping("/{id}")
@@ -64,5 +78,22 @@ public class ProjectController {
     public void deleteProject(@PathVariable Long id, Authentication authentication) {
         String username = authentication.getName();
         projectService.deleteProject(id, username);
+    }
+
+    // --- Member Management ---
+
+    @PostMapping("/{projectId}/members/{userId}")
+    public void addMember(@PathVariable Long projectId, @PathVariable Long userId, Authentication authentication) {
+        projectService.addMember(projectId, userId, authentication.getName());
+    }
+
+    @DeleteMapping("/{projectId}/members/{userId}")
+    public void removeMember(@PathVariable Long projectId, @PathVariable Long userId, Authentication authentication) {
+        projectService.removeMember(projectId, userId, authentication.getName());
+    }
+
+    @GetMapping("/{projectId}/members")
+    public Set<UserResponse> getMembers(@PathVariable Long projectId, Authentication authentication) {
+        return projectService.getMembers(projectId, authentication.getName());
     }
 }

@@ -1,0 +1,20 @@
+$kind: http-request
+name: columns
+url: http://localhost:8080/api/columns/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"New\",\r
+
+    \  \"position\": 1,\r
+
+    \  \"projectId\": 2\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MzkwNTM1MywiZXhwIjoxNzczOTA4OTUzfQ.JPWj5gt2-FQU-GTtKBfrU6pdaV4ZTyHj7jSUnRkfWYtW45arywLQlirSkrVWd-bJBYRe5VuWGbmv-OwhBn7OFA
+order: 4112205649269518

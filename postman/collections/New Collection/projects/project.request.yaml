@@ -1,0 +1,9 @@
+$kind: http-request
+name: project
+url: http://localhost:8080/api/projects
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzc0OTQ3MzAyLCJleHAiOjE3NzQ5NTA5MDJ9.4KIEm32OPSJAZg-80X0IC4nv4m93rnEVl0QLY1c3nZVKAElnzafNt2VT_z3sZtNOBHi8BoQ5G5nN-Uv2VgARyg
+order: 1773902936307

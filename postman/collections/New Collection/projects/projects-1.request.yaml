@@ -1,0 +1,5 @@
+$kind: http-request
+name: projects
+url: http://localhost:8080/api/projects
+method: PUT
+order: 4496501767115504

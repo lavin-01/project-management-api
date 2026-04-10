@@ -17,10 +17,11 @@ public class UserController {
         this.userService = userService;
     }
 
-    // Create user (open endpoint, or restrict if needed)
+    // Create user (restricted to admins)
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public UserResponse createUser(@RequestBody UserRequest request) {
-        return userService.saveUser(request);
+        return userService.registerUser(request);
     }
 
     // Get user by username (self or admin)
@@ -31,14 +32,14 @@ public class UserController {
 
     // Get all users (restricted to admins)
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public List<UserResponse> getAllUsers() {
         return userService.getAllUsers();
     }
 
     // Delete user (restricted to admins)
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public void deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
     }

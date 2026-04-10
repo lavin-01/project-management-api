@@ -3,6 +3,7 @@ package com.tech.demo.controller;
 import com.tech.demo.dto.TaskRequest;
 import com.tech.demo.dto.TaskResponse;
 import com.tech.demo.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +27,7 @@ public class TaskController {
     }
 
     @PostMapping
-    public TaskResponse createTask(@RequestBody TaskRequest request, Authentication authentication) {
+    public TaskResponse createTask(@Valid @RequestBody TaskRequest request, Authentication authentication) {
         String username = authentication.getName();
         return taskService.createTask(request, username);
     }
@@ -58,7 +59,7 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public TaskResponse updateTask(@PathVariable Long id, @RequestBody TaskRequest request, Authentication authentication) {
+    public TaskResponse updateTask(@PathVariable Long id, @Valid @RequestBody TaskRequest request, Authentication authentication) {
         String username = authentication.getName();
         return taskService.updateTask(id, request, username);
     }
