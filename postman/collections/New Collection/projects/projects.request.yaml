@@ -2,4 +2,20 @@ $kind: http-request
 name: projects
 url: http://localhost:8080/api/projects
 method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"API for project management \",\r
+
+    \    \"description\": \"Develop an API for mananging and tracking projects
+    \"\r
+
+    \r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MzkwMjc5NiwiZXhwIjoxNzczOTA2Mzk2fQ.tIZx0xRHUagGUwJpc-VtLTZ-u8VVK99mrhPa-wRSsrioHuvYCOiRvQrV0wKvMIBKdD3d0Zk4yqHERMYSXKiUnQ
 order: 1459909717452712

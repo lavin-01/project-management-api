@@ -5,83 +5,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cf12b49b-858e-404f-a751-ec33169470ca" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/demo/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/docker-compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/lombok.config" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/AuditConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/AuditorAwareImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/CacheConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/RateLimitConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/SchedulerConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/WebSocketConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/ProjectTaskController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/RealtimeController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/AnalyticsDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/NotificationDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskAttachmentResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskCommentRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskCommentResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskCreatedEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/UserJoinedEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/analytics/ProjectStatsDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/analytics/TaskTrendDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/analytics/UserPerformanceDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/event/TaskCreatedEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/AuditLog.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Notification.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Permission.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/TaskAttachment.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/TaskComment.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/UserPermission.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/AnalyticsRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/AuditLogRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/NotificationRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/PermissionRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/TaskAttachmentRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/TaskCommentRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/UserPermissionRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/AnalyticsService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/EmailService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/FileStorageService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/NotificationService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/PermissionService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/data_source_mapping.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/demo/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/ProjectManagementApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/ProjectManagementApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/DataSeeder.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/DataSeeder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/AuthController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/ProjectController.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/ProjectController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/TaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/TaskController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ColumnRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ColumnRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ColumnResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ColumnResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ProjectRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ProjectRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ProjectResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/ProjectResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/TaskResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/UserRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/UserRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/UserResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/dto/UserResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/mapper/DtoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/mapper/DtoMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Auditable.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Auditable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/RateLimitConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/RateLimitConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/SchedulerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/config/SchedulerConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/ProjectTaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/controller/ProjectTaskController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/AuditLog.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/AuditLog.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/ColumnEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/ColumnEntity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Project.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Project.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Task.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/Task.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/ProjectRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/ProjectRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/TaskRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/repository/TaskRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/security/JwtAuthFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/security/JwtAuthFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/security/JwtUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/security/JwtUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/ProjectService.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/ProjectService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/ColumnService.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/ColumnService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/TaskService.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/TaskService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/java/com/tech/demo/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/demo/src/main/resources/application.properties" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/demo/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/demo/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postman/collections/New Collection/Auth/register.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/New Collection/Auth/register.request.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postman/collections/New Collection/columns/columns-2.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/New Collection/columns/columns-2.request.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postman/collections/New Collection/columns/columns.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/New Collection/columns/columns.request.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postman/collections/New Collection/projects/project.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/New Collection/projects/project.request.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postman/collections/New Collection/projects/projects.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/New Collection/projects/projects.request.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postman/collections/New Collection/tasks/tasks.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/New Collection/tasks/tasks.request.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/postman/collections/New Collection/users/users.request.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/postman/collections/New Collection/users/users.request.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,6 +39,9 @@
       <entry key="_C:/Users/slakinyi/Desktop/DevTrack/project-management-api" value="38msBQvSNk0zFJvRGGhgI78VFV4" />
     </persistenceIdMap>
   </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="129" />
+  </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -103,6 +52,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;lavin-01&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/lavin-01/project-management-api.git&quot;,
+    &quot;accountId&quot;: &quot;9f6ffaee-cf36-4540-9d71-3fde3190eaae&quot;
+  }
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="jar://$PROJECT_DIR$/../../../../../Program Files/Java/jdk-25.0.2/lib/src.zip!/java.base/java/lang/ExceptionInInitializerError.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot/4.0.2/spring-boot-4.0.2.jar!/org/springframework/boot/diagnostics/LoggingFailureAnalysisReporter.class" root0="SKIP_INSPECTION" />
@@ -146,6 +107,7 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;Spring Boot.ProjectManagementApplication.executor&quot;: &quot;Run&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
@@ -160,7 +122,7 @@
     &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.Mappings&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
@@ -228,6 +190,18 @@
       <workItem from="1775118010965" duration="6760000" />
       <workItem from="1775741264590" duration="2760000" />
       <workItem from="1775835888059" duration="6894000" />
+      <workItem from="1775922218867" duration="522000" />
+      <workItem from="1775926068828" duration="5955000" />
+      <workItem from="1776073660817" duration="1867000" />
+      <workItem from="1776099811387" duration="655000" />
+      <workItem from="1776100953086" duration="323000" />
+      <workItem from="1776235873620" duration="45000" />
+      <workItem from="1776236453098" duration="477000" />
+      <workItem from="1776254082291" duration="2658000" />
+      <workItem from="1776349476026" duration="4693000" />
+      <workItem from="1776424088751" duration="3164000" />
+      <workItem from="1776499540122" duration="6440000" />
+      <workItem from="1776713813934" duration="853000" />
     </task>
     <servers />
   </component>

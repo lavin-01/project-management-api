@@ -6,11 +6,11 @@ body:
   type: json
   content: "{\r
 
-    \    \"username\": \"susan\",\r
+    \    \"username\": \"kingsley\",\r
 
-    \    \"email\": \"susan@example.com\",\r
+    \    \"email\": \"kingsley@example.com\",\r
 
-    \    \"password\": \"susan123\"\r
+    \    \"password\": \"kingsley123\"\r
 
     }"
 order: 4104921421833102

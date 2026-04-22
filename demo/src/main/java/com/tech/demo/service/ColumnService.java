@@ -24,10 +24,19 @@ public class ColumnService {
         this.projectRepository = projectRepository;
     }
 
+    private boolean userHasProjectAccess(Project project, String username) {
+        if (project == null || username == null) return false;
+        if (project.getOwner() != null && project.getOwner().getUsername().equals(username)) {
+            return true;
+        }
+        return project.getMembers() != null && project.getMembers().stream()
+                .anyMatch(member -> member.getUsername().equals(username));
+    }
+
     public ColumnResponse createColumn(ColumnRequest request, String username) {
         Project project = projectRepository.findById(request.getProjectId())
                 .orElseThrow(() -> new RuntimeException("Project not found"));
-        if (!project.getOwner().getUsername().equals(username)) {
+        if (!userHasProjectAccess(project, username)) {
             throw new AccessDeniedException("Not your project");
         }
         ColumnEntity column = DtoMapper.toColumnEntity(request, project);
@@ -36,7 +45,7 @@ public class ColumnService {
 
     public List<ColumnResponse> getAllColumns(String username) {
         return columnRepository.findAll().stream()
-                .filter(c -> c.getProject().getOwner().getUsername().equals(username))
+                .filter(c -> userHasProjectAccess(c.getProject(), username))
                 .map(DtoMapper::toColumnResponse)
                 .collect(Collectors.toList());
     }
@@ -44,7 +53,7 @@ public class ColumnService {
     public ColumnResponse getColumnById(Long id, String username) {
         ColumnEntity column = columnRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(COLUMN_NOT_FOUND));
-        if (!column.getProject().getOwner().getUsername().equals(username)) {
+        if (!userHasProjectAccess(column.getProject(), username)) {
             throw new AccessDeniedException("Not your column");
         }
         return DtoMapper.toColumnResponse(column);

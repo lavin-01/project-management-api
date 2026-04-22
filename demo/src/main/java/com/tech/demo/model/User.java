@@ -1,5 +1,6 @@
 package com.tech.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
@@ -28,6 +29,7 @@ public class User extends Auditable{
     private Boolean emailNotificationsEnabled = true;
 
     @OneToMany(mappedBy = "assignee")
+    @JsonIgnore
     private Set<Task> assignedTasks = new HashSet<>();
 
     // Getters and Setters
@@ -87,5 +89,3 @@ public class User extends Auditable{
         this.assignedTasks = assignedTasks;
     }
 }
-
-

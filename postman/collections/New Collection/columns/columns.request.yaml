@@ -2,4 +2,8 @@ $kind: http-request
 name: columns
 url: ""
 method: GET
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iXSwiaWF0IjoxNzc2NTAzMzA0LCJleHAiOjE3NzY1MDY5MDR9.kuOxjWG2SH3HzVh4nhnYCPTA6BLxQ8e6jAOm-7MwcDlPX2zsfu_AsDaRcByybUx4_jnua35yyU2c4pjNsYMYTw
 order: 1773905475079

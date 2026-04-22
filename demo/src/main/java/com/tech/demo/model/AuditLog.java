@@ -33,7 +33,7 @@ public class AuditLog {
     @CreatedBy
     @Column(name = "created_by")
     private String createdBy;
-    
+
     @CreatedDate
     @Column(name = "created_at")
     private LocalDateTime createdAt;

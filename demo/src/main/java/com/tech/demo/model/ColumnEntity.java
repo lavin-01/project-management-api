@@ -1,6 +1,7 @@
 package com.tech.demo.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class ColumnEntity extends Auditable {
     private Project project;
 
     @OneToMany(mappedBy = "column", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Task> tasks;
 
     // Getters and Setters
@@ -64,5 +66,3 @@ public class ColumnEntity extends Auditable {
         this.tasks = tasks;
     }
 }
-
-

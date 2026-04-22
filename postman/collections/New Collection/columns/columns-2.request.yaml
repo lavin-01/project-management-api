@@ -1,5 +1,9 @@
 $kind: http-request
 name: columns
-url: ""
+url: http://localhost:8080/api/columns/3
 method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: ""
 order: 4036172181413489

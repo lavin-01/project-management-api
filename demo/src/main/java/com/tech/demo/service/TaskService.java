@@ -6,6 +6,7 @@ import com.tech.demo.dto.TaskResponse;
 import com.tech.demo.mapper.DtoMapper;
 import com.tech.demo.model.Task;
 import com.tech.demo.model.ColumnEntity;
+import com.tech.demo.model.Project;
 import com.tech.demo.model.User;
 import com.tech.demo.repository.TaskRepository;
 import com.tech.demo.repository.ColumnRepository;
@@ -35,12 +36,31 @@ public class TaskService {
         this.eventPublisher = eventPublisher;
     }
 
+    private boolean userHasProjectAccess(Project project, String username) {
+        if (project == null || username == null) return false;
+        // Check owner first (cheaper, no lazy load needed if already loaded)
+        if (project.getOwner() != null && project.getOwner().getUsername() != null && 
+            project.getOwner().getUsername().equals(username)) {
+            return true;
+        }
+        // Only check members if owner check failed
+        return project.getMembers() != null && project.getMembers().stream()
+                .anyMatch(member -> member != null && member.getUsername() != null && member.getUsername().equals(username));
+    }
+
+    private boolean columnAccessibleToUser(ColumnEntity column, String username) {
+        return column != null && column.getProject() != null && userHasProjectAccess(column.getProject(), username);
+    }
+
+    private boolean taskAccessibleToUser(Task task, String username) {
+        return task != null && task.getColumn() != null && task.getColumn().getProject() != null && userHasProjectAccess(task.getColumn().getProject(), username);
+    }
+
     @Transactional
     public TaskResponse createTask(TaskRequest request, String username) {
         ColumnEntity column = columnRepository.findById(request.getColumnId())
                 .orElseThrow(() -> new RuntimeException("Column not found"));
-        // Check if the column belongs to a project owned by the user
-        if (!column.getProject().getOwner().getUsername().equals(username)) {
+        if (!columnAccessibleToUser(column, username)) {
             throw new AccessDeniedException("Not your project");
         }
         Task task = DtoMapper.toTaskEntity(request, column);
@@ -53,6 +73,11 @@ public class TaskService {
              task.setAssignee(assignee);
         }
         
+        // Set the creator
+        User creator = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        task.setCreator(creator);
+
         Task savedTask = taskRepository.save(task);
         
         // Publish real-time event
@@ -84,10 +109,11 @@ public class TaskService {
         return tasks.map(DtoMapper::toTaskResponse);
     }
 
+    @Transactional(readOnly = true)
     public TaskResponse getTaskById(Long id, String username) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Task not found"));
-        if (!task.getColumn().getProject().getOwner().getUsername().equals(username)) {
+        if (!taskAccessibleToUser(task, username)) {
             throw new AccessDeniedException("Not your task");
         }
         return DtoMapper.toTaskResponse(task);
@@ -102,7 +128,7 @@ public class TaskService {
     public TaskResponse updateTask(Long id, TaskRequest request, String username) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Task not found"));
-        if (!task.getColumn().getProject().getOwner().getUsername().equals(username)) {
+        if (!taskAccessibleToUser(task, username)) {
             throw new AccessDeniedException("Not your task");
         }
         
@@ -124,8 +150,7 @@ public class TaskService {
         if (request.getColumnId() != null && !request.getColumnId().equals(task.getColumn().getId())) {
              ColumnEntity newColumn = columnRepository.findById(request.getColumnId())
                 .orElseThrow(() -> new RuntimeException("Column not found"));
-             // Check ownership of new column
-             if (!newColumn.getProject().getOwner().getUsername().equals(username)) {
+             if (!columnAccessibleToUser(newColumn, username)) {
                  throw new AccessDeniedException("Cannot move task to a column you do not own");
              }
              task.setColumn(newColumn);
@@ -140,7 +165,7 @@ public class TaskService {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Task not found"));
 
-        if (!task.getColumn().getProject().getOwner().getUsername().equals(username)) {
+        if (!taskAccessibleToUser(task, username)) {
             throw new AccessDeniedException("Not your task");
         }
 
@@ -154,9 +179,24 @@ public class TaskService {
             task.setStatus((String) updates.get("status"));
         }
         if (updates.containsKey("priority")) {
-            task.setPriority((Integer) updates.get("priority"));
+            Object priorityValue = updates.get("priority");
+            if (priorityValue != null) {
+                task.setPriority(Integer.valueOf(String.valueOf(priorityValue)));
+            }
         }
-        // Handle dueDate, etc if needed for patch
+        if (updates.containsKey("columnId")) {
+            Object columnIdValue = updates.get("columnId");
+            if (columnIdValue != null) {
+                Long newColumnId = Long.valueOf(String.valueOf(columnIdValue));
+                ColumnEntity newColumn = columnRepository.findById(newColumnId)
+                        .orElseThrow(() -> new RuntimeException("Column not found"));
+                if (!columnAccessibleToUser(newColumn, username)) {
+                    throw new AccessDeniedException("Cannot move task to a column you do not own");
+                }
+                task.setColumn(newColumn);
+                task.setProject(newColumn.getProject());
+            }
+        }
         
         if (updates.containsKey("assignee")) {
             String assigneeUsername = (String) updates.get("assignee");
@@ -176,7 +216,7 @@ public class TaskService {
     public void deleteTask(Long id, String username) {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Task not found"));
-        if (!task.getColumn().getProject().getOwner().getUsername().equals(username)) {
+        if (!taskAccessibleToUser(task, username)) {
             throw new AccessDeniedException("Not your task");
         }
         taskRepository.delete(task);

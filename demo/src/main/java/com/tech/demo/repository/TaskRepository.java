@@ -8,14 +8,22 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 public interface TaskRepository extends JpaRepository<Task, Long> {
+    @Query("SELECT t FROM Task t WHERE t.column.project.owner.username = :username OR EXISTS (SELECT 1 FROM t.column.project.members m WHERE m.username = :username)")
     Page<Task> findByColumnProjectOwnerUsername(String username, Pageable pageable);
+
+    @Query("SELECT t FROM Task t WHERE t.status = :status AND (t.column.project.owner.username = :username OR EXISTS (SELECT 1 FROM t.column.project.members m WHERE m.username = :username))")
     Page<Task> findByStatusAndColumnProjectOwnerUsername(String status, String username, Pageable pageable);
+
+    @Query("SELECT t FROM Task t WHERE t.priority = :priority AND (t.column.project.owner.username = :username OR EXISTS (SELECT 1 FROM t.column.project.members m WHERE m.username = :username))")
     Page<Task> findByPriorityAndColumnProjectOwnerUsername(Integer priority, String username, Pageable pageable);
+
+    @Query("SELECT t FROM Task t WHERE t.dueDate BETWEEN :start AND :end AND (t.column.project.owner.username = :username OR EXISTS (SELECT 1 FROM t.column.project.members m WHERE m.username = :username))")
     Page<Task> findByDueDateBetweenAndColumnProjectOwnerUsername(LocalDate start, LocalDate end, String username, Pageable pageable);
+
+    @Query("SELECT t FROM Task t WHERE LOWER(t.title) LIKE LOWER(CONCAT('%', :keyword, '%')) AND (t.column.project.owner.username = :username OR EXISTS (SELECT 1 FROM t.column.project.members m WHERE m.username = :username))")
     Page<Task> findByTitleContainingIgnoreCaseAndColumnProjectOwnerUsername(String keyword, String username, Pageable pageable);
 
     List<Task> findByProjectId(Long projectId);
@@ -24,10 +32,10 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     Long getOverdueTaskCount(@Param("now") LocalDate now);
 
     @Query("SELECT t FROM Task t WHERE t.dueDate <= :dueDate AND t.status != 'COMPLETED'")
-    List<Task> findTasksDueSoon(@Param("dueDate") LocalDateTime dueDate);
+    List<Task> findTasksDueSoon(@Param("dueDate") LocalDate dueDate);
 
     @Query("SELECT t FROM Task t WHERE t.dueDate < :now AND t.status != 'COMPLETED'")
-    List<Task> findOverdueTasks(@Param("now") LocalDateTime now);
+    List<Task> findOverdueTasks(@Param("now") LocalDate now);
 
     @Query("SELECT t FROM Task t WHERE t.dueDate < CURRENT_DATE AND t.status != 'COMPLETED'")
     List<Task> findOverdueTasks();

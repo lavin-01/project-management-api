@@ -26,6 +26,7 @@ public class Task extends Auditable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "column_id", nullable = false)
+    @JsonIgnore
     private ColumnEntity column;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -33,8 +34,8 @@ public class Task extends Auditable {
     private User assignee;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "created_by")
-    private User createdBy;
+    @JoinColumn(name = "creator_id")
+    private User creator;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id")
@@ -121,11 +122,11 @@ public class Task extends Auditable {
     }
 
     public User getCreator() {
-        return createdBy;
+        return creator;
     }
 
-    public void setCreator(User createdBy) {
-        this.createdBy = createdBy;
+    public void setCreator(User creator) {
+        this.creator = creator;
     }
 
     public Project getProject() {

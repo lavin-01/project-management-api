@@ -11,11 +11,12 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
-@EnableScheduling
+//@EnableScheduling
 public class SchedulerConfig {
 
     private static final Logger log = LoggerFactory.getLogger(SchedulerConfig.class);
@@ -37,9 +38,9 @@ public class SchedulerConfig {
         log.info("Processing due date reminders...");
         
         // Find tasks due within 24 hours
-        LocalDateTime tomorrow = LocalDateTime.now().plusHours(24);
+        LocalDate tomorrow = LocalDate.now().plusDays(1);
         List<Task> dueSoonTasks = taskRepository.findTasksDueSoon(tomorrow);
-        
+
         for (Task task : dueSoonTasks) {
             if (task.getAssignee() != null) {
                 notificationService.createNotification(
@@ -66,7 +67,7 @@ public class SchedulerConfig {
             analyticsService.getAnalytics();
             
             // Find overdue tasks and send notifications
-            List<Task> overdueTasks = taskRepository.findOverdueTasks();
+            List<Task> overdueTasks = taskRepository.findOverdueTasks(LocalDate.now());
             for (Task task : overdueTasks) {
                 if (task.getAssignee() != null) {
                     notificationService.createNotification(
